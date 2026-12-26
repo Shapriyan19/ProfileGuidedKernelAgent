@@ -360,12 +360,14 @@ source = { virtual = "." }
 dependencies = [
     { name = "datasets" },
     { name = "pandas" },
+    { name = "pyyaml" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "datasets" },
     { name = "pandas" },
+    { name = "pyyaml" },
 ]
 
 [[package]]

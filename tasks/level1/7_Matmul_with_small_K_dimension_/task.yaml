@@ -1,0 +1,17 @@
+name: 7_Matmul_with_small_K_dimension_
+level_id: 1
+task_id: 7
+files:
+  kernel: kernel.cu
+  reference: reference.py
+source:
+  kernel_name: stride_loop_matmul_ver2_edit_1
+  cuda_runtime: 9.628
+  pytorch_runtime: 0.6664578318595886
+  speedup_native: 0.0692207968279589
+evaluation:
+  seed: 0
+  rtol: 0.001
+  atol: 0.01
+  warmup_iters: 10
+  timed_iters: 50

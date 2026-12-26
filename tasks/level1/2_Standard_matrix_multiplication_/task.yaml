@@ -1,0 +1,17 @@
+name: 2_Standard_matrix_multiplication_
+level_id: 1
+task_id: 2
+files:
+  kernel: kernel.cu
+  reference: reference.py
+source:
+  kernel_name: warp_shared_reduction_matmul_base
+  cuda_runtime: 69.833
+  pytorch_runtime: 0.4252946972846985
+  speedup_native: 0.0060901679332793
+evaluation:
+  seed: 0
+  rtol: 0.001
+  atol: 0.01
+  warmup_iters: 10
+  timed_iters: 50

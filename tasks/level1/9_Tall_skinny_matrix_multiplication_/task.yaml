@@ -1,0 +1,17 @@
+name: 9_Tall_skinny_matrix_multiplication_
+level_id: 1
+task_id: 9
+files:
+  kernel: kernel.cu
+  reference: reference.py
+source:
+  kernel_name: strided_loop_tall_skinny_edit_1
+  cuda_runtime: 17.048
+  pytorch_runtime: 0.5320466756820679
+  speedup_native: 0.0312087444675075
+evaluation:
+  seed: 0
+  rtol: 0.001
+  atol: 0.01
+  warmup_iters: 10
+  timed_iters: 50

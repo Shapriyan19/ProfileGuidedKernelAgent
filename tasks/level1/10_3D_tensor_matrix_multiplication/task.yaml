@@ -1,0 +1,17 @@
+name: 10_3D_tensor_matrix_multiplication
+level_id: 1
+task_id: 10
+files:
+  kernel: kernel.cu
+  reference: reference.py
+source:
+  kernel_name: block_tiled_unrolled_3dmm_edit_1
+  cuda_runtime: 61.192
+  pytorch_runtime: 1.15413498878479
+  speedup_native: 0.0188608803239768
+evaluation:
+  seed: 0
+  rtol: 0.001
+  atol: 0.01
+  warmup_iters: 10
+  timed_iters: 50

@@ -2,3 +2,5 @@
 env/
 __pycache__/
 *.pyc
+dataset/SakanaAI___*/
+dataset/*.lock

@@ -1,0 +1,17 @@
+name: 3_Batched_matrix_multiplication
+level_id: 1
+task_id: 3
+files:
+  kernel: kernel.cu
+  reference: reference.py
+source:
+  kernel_name: bmm_warp_shuffle_base
+  cuda_runtime: 9.154
+  pytorch_runtime: 0.12852875888347626
+  speedup_native: 0.0140407208743146
+evaluation:
+  seed: 0
+  rtol: 0.001
+  atol: 0.01
+  warmup_iters: 10
+  timed_iters: 50
