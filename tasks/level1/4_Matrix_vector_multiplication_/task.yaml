@@ -1,0 +1,17 @@
+name: 4_Matrix_vector_multiplication_
+level_id: 1
+task_id: 4
+files:
+  kernel: kernel.cu
+  reference: reference.py
+source:
+  kernel_name: aligned_load_matvec_base
+  cuda_runtime: 19.569
+  pytorch_runtime: 0.06101187691092491
+  speedup_native: 0.0031177820486956
+evaluation:
+  seed: 0
+  rtol: 0.001
+  atol: 0.01
+  warmup_iters: 10
+  timed_iters: 50

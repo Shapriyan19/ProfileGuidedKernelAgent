@@ -1,0 +1,17 @@
+name: 8_Matmul_with_irregular_shapes_
+level_id: 1
+task_id: 8
+files:
+  kernel: kernel.cu
+  reference: reference.py
+source:
+  kernel_name: 8_matmul_warp_reduce_base
+  cuda_runtime: 2182.475
+  pytorch_runtime: 6.215040683746338
+  speedup_native: 0.0028477030361155
+evaluation:
+  seed: 0
+  rtol: 0.001
+  atol: 0.01
+  warmup_iters: 10
+  timed_iters: 50

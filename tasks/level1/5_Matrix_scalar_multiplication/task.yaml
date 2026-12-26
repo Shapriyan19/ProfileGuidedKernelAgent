@@ -1,0 +1,17 @@
+name: 5_Matrix_scalar_multiplication
+level_id: 1
+task_id: 5
+files:
+  kernel: kernel.cu
+  reference: reference.py
+source:
+  kernel_name: vectorized_unroll_base
+  cuda_runtime: 0.417
+  pytorch_runtime: 0.18189729750156403
+  speedup_native: 0.4362045503634629
+evaluation:
+  seed: 0
+  rtol: 0.001
+  atol: 0.01
+  warmup_iters: 10
+  timed_iters: 50

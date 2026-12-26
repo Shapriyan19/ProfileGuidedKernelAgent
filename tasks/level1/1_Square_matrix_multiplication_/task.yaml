@@ -1,0 +1,17 @@
+name: 1_Square_matrix_multiplication_
+level_id: 1
+task_id: 1
+files:
+  kernel: kernel.cu
+  reference: reference.py
+source:
+  kernel_name: warp_reduction_optimized_base
+  cuda_runtime: 50.947
+  pytorch_runtime: 0.42108720541000366
+  speedup_native: 0.008265201197519
+evaluation:
+  seed: 0
+  rtol: 0.001
+  atol: 0.01
+  warmup_iters: 10
+  timed_iters: 50

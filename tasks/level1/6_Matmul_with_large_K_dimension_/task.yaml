@@ -1,0 +1,17 @@
+name: 6_Matmul_with_large_K_dimension_
+level_id: 1
+task_id: 6
+files:
+  kernel: kernel.cu
+  reference: reference.py
+source:
+  kernel_name: warp_level_matmul_edit_1_base
+  cuda_runtime: 111.856
+  pytorch_runtime: 0.3431410491466522
+  speedup_native: 0.0030677035576692
+evaluation:
+  seed: 0
+  rtol: 0.001
+  atol: 0.01
+  warmup_iters: 10
+  timed_iters: 50
