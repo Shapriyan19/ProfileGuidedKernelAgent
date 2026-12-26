@@ -42,7 +42,9 @@ for _, row in first_10.iterrows():
     task_dir = TASKS_DIR / safe_name
     os.makedirs(task_dir, exist_ok=True)
     (task_dir / "kernel.cu").write_text(row["CUDA_Code"])
+    (task_dir/ "reference.py").write_text(row["PyTorch_Code_Functional"])
     print(f"Wrote {task_dir / 'kernel.cu'}")
+    print(f"Wrote {task_dir/ 'reference.py'}")
 
 # print(df_base_kernels_level1.count())
 # print(df_base_kernels_level2.count())
