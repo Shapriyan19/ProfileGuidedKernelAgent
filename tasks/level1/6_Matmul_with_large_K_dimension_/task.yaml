@@ -1,17 +1,21 @@
-name: 6_Matmul_with_large_K_dimension_
-level_id: 1
-task_id: 6
-files:
-  kernel: kernel.cu
-  reference: reference.py
+id: L1_T6_matmul_with_large_k_dimension
+family: gemm
+split: train
 source:
+  dataset: SakanaAI/AI-CUDA-Engineer-Archive
+  level: 1
+  task_id: 6
   kernel_name: warp_level_matmul_edit_1_base
-  cuda_runtime: 111.856
-  pytorch_runtime: 0.3431410491466522
-  speedup_native: 0.0030677035576692
-evaluation:
-  seed: 0
+  license: cc-by-4.0
+  recorded: {cuda_runtime: 111.856, torch_native: 0.3431410491466522, speedup_native: 0.0030677035576692}
+build: {type: torch_extension, entry: forward}
+inputs:
+  dtype: float32
+  extra_shapes:
+  - {M: 128, N: 128, K: 16384}
+  - {M: 100, N: 77, K: 20011}
+verify:
   rtol: 0.001
   atol: 0.01
-  warmup_iters: 10
-  timed_iters: 50
+  seeds: [0, 1, 2]
+timing: {warmup: 10, iters: 50, stat: median}

@@ -1,17 +1,21 @@
-name: 3_Batched_matrix_multiplication
-level_id: 1
-task_id: 3
-files:
-  kernel: kernel.cu
-  reference: reference.py
+id: L1_T3_batched_matrix_multiplication
+family: gemm
+split: train
 source:
+  dataset: SakanaAI/AI-CUDA-Engineer-Archive
+  level: 1
+  task_id: 3
   kernel_name: bmm_warp_shuffle_base
-  cuda_runtime: 9.154
-  pytorch_runtime: 0.12852875888347626
-  speedup_native: 0.0140407208743146
-evaluation:
-  seed: 0
+  license: cc-by-4.0
+  recorded: {cuda_runtime: 9.154, torch_native: 0.12852875888347626, speedup_native: 0.0140407208743146}
+build: {type: torch_extension, entry: forward}
+inputs:
+  dtype: float32
+  extra_shapes:
+  - {batch_size: 16, m: 64, k: 128, n: 256}
+  - {batch_size: 7, m: 100, k: 77, n: 131}
+verify:
   rtol: 0.001
   atol: 0.01
-  warmup_iters: 10
-  timed_iters: 50
+  seeds: [0, 1, 2]
+timing: {warmup: 10, iters: 50, stat: median}

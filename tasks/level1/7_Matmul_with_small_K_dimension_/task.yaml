@@ -1,17 +1,21 @@
-name: 7_Matmul_with_small_K_dimension_
-level_id: 1
-task_id: 7
-files:
-  kernel: kernel.cu
-  reference: reference.py
+id: L1_T7_matmul_with_small_k_dimension
+family: gemm
+split: train
 source:
+  dataset: SakanaAI/AI-CUDA-Engineer-Archive
+  level: 1
+  task_id: 7
   kernel_name: stride_loop_matmul_ver2_edit_1
-  cuda_runtime: 9.628
-  pytorch_runtime: 0.6664578318595886
-  speedup_native: 0.0692207968279589
-evaluation:
-  seed: 0
+  license: cc-by-4.0
+  recorded: {cuda_runtime: 9.628, torch_native: 0.6664578318595886, speedup_native: 0.0692207968279589}
+build: {type: torch_extension, entry: forward}
+inputs:
+  dtype: float32
+  extra_shapes:
+  - {M: 1024, N: 2048, K: 16}
+  - {M: 1001, N: 1537, K: 29}
+verify:
   rtol: 0.001
   atol: 0.01
-  warmup_iters: 10
-  timed_iters: 50
+  seeds: [0, 1, 2]
+timing: {warmup: 10, iters: 50, stat: median}

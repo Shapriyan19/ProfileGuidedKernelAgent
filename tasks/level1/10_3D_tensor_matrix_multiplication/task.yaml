@@ -1,17 +1,21 @@
-name: 10_3D_tensor_matrix_multiplication
-level_id: 1
-task_id: 10
-files:
-  kernel: kernel.cu
-  reference: reference.py
+id: L1_T10_3d_tensor_matrix_multiplication
+family: gemm
+split: heldout_gemm
 source:
+  dataset: SakanaAI/AI-CUDA-Engineer-Archive
+  level: 1
+  task_id: 10
   kernel_name: block_tiled_unrolled_3dmm_edit_1
-  cuda_runtime: 61.192
-  pytorch_runtime: 1.15413498878479
-  speedup_native: 0.0188608803239768
-evaluation:
-  seed: 0
+  license: cc-by-4.0
+  recorded: {cuda_runtime: 61.192, torch_native: 1.15413498878479, speedup_native: 0.0188608803239768}
+build: {type: torch_extension, entry: forward}
+inputs:
+  dtype: float32
+  extra_shapes:
+  - {N: 4, M: 128, K: 256, L: 192}
+  - {N: 3, M: 101, K: 203, L: 77}
+verify:
   rtol: 0.001
   atol: 0.01
-  warmup_iters: 10
-  timed_iters: 50
+  seeds: [0, 1, 2]
+timing: {warmup: 10, iters: 50, stat: median}

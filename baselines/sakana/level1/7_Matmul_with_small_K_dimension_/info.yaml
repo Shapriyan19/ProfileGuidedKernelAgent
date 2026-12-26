@@ -1,0 +1,45 @@
+dataset: SakanaAI/AI-CUDA-Engineer-Archive
+license: cc-by-4.0
+level: 1
+task_id: 7
+kernels:
+- file: rank1.cu
+  kernel_name: register_tile_matmul_base
+  library_calls: []
+  recorded: {cuda_runtime: 1.573, torch_native: 0.6664578318595886, speedup_native: 0.4236858435216711}
+- file: rank2.cu
+  kernel_name: register_tile_matmul_edit_1
+  library_calls: []
+  recorded: {cuda_runtime: 1.733, torch_native: 0.6664578318595886, speedup_native: 0.3845688585456368}
+- file: rank3.cu
+  kernel_name: matmul_optimized_1d_indexing_base
+  library_calls: []
+  recorded: {cuda_runtime: 2.541, torch_native: 0.6664578318595886, speedup_native: 0.2622817126562726}
+- file: rank4.cu
+  kernel_name: matmul_optimized_1d_indexing_edit_1
+  library_calls: []
+  recorded: {cuda_runtime: 2.55, torch_native: 0.6664578318595886, speedup_native: 0.2613560124939563}
+- file: rank5.cu
+  kernel_name: branchless_2d_coalesced_base
+  library_calls: []
+  recorded: {cuda_runtime: 2.581, torch_native: 0.6664578318595886, speedup_native: 0.2582169050211502}
+- file: library_rank1.cu
+  kernel_name: adaptive_matmul_base
+  library_calls: [cublasCreate, cublasHandle_t, cublasSgemm]
+  recorded: {cuda_runtime: 0.994, torch_native: 0.6664578318595886, speedup_native: 0.6704807161565278}
+- file: library_rank2.cu
+  kernel_name: atomic_reduction_optimization_base
+  library_calls: [cublasCreate, cublasHandle_t, cublasSgemm]
+  recorded: {cuda_runtime: 0.994, torch_native: 0.6664578318595886, speedup_native: 0.6704807161565278}
+- file: library_rank3.cu
+  kernel_name: coalesced_memory_access_matmul_base
+  library_calls: [cublasCreate, cublasHandle_t, cublasSgemm]
+  recorded: {cuda_runtime: 0.994, torch_native: 0.6664578318595886, speedup_native: 0.6704807161565278}
+- file: library_rank4.cu
+  kernel_name: adaptive_strided_matmul_base_base
+  library_calls: [cublasCreate, cublasHandle_t, cublasSgemm]
+  recorded: {cuda_runtime: 0.994, torch_native: 0.6664578318595886, speedup_native: 0.6704807161565278}
+- file: library_rank5.cu
+  kernel_name: unrolled_loops_matmul_base_base
+  library_calls: [cublasCreate, cublasHandle_t, cublasSgemm]
+  recorded: {cuda_runtime: 0.994, torch_native: 0.6664578318595886, speedup_native: 0.6704807161565278}

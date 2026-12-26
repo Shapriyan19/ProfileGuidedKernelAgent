@@ -1,17 +1,21 @@
-name: 5_Matrix_scalar_multiplication
-level_id: 1
-task_id: 5
-files:
-  kernel: kernel.cu
-  reference: reference.py
+id: L1_T5_matrix_scalar_multiplication
+family: other
+split: heldout_other
 source:
+  dataset: SakanaAI/AI-CUDA-Engineer-Archive
+  level: 1
+  task_id: 5
   kernel_name: vectorized_unroll_base
-  cuda_runtime: 0.417
-  pytorch_runtime: 0.18189729750156403
-  speedup_native: 0.4362045503634629
-evaluation:
-  seed: 0
+  license: cc-by-4.0
+  recorded: {cuda_runtime: 0.417, torch_native: 0.18189729750156403, speedup_native: 0.4362045503634629}
+build: {type: torch_extension, entry: forward}
+inputs:
+  dtype: float32
+  extra_shapes:
+  - {M: 1024, N: 512}
+  - {M: 1001, N: 777}
+verify:
   rtol: 0.001
   atol: 0.01
-  warmup_iters: 10
-  timed_iters: 50
+  seeds: [0, 1, 2]
+timing: {warmup: 10, iters: 50, stat: median}

@@ -1,0 +1,25 @@
+dataset: SakanaAI/AI-CUDA-Engineer-Archive
+license: cc-by-4.0
+level: 1
+task_id: 10
+kernels:
+- file: rank1.cu
+  kernel_name: unrolled_tiled_kernel_base
+  library_calls: []
+  recorded: {cuda_runtime: 5.523, torch_native: 1.15413498878479, speedup_native: 0.2089688554743418}
+- file: rank2.cu
+  kernel_name: branchless_tiled_kernel_base_base
+  library_calls: []
+  recorded: {cuda_runtime: 5.524, torch_native: 1.15413498878479, speedup_native: 0.2089310262101358}
+- file: rank3.cu
+  kernel_name: efficient_tiled_kernel_base
+  library_calls: []
+  recorded: {cuda_runtime: 5.597, torch_native: 1.15413498878479, speedup_native: 0.206206001212219}
+- file: rank4.cu
+  kernel_name: coalesced_tiled_kernel_base
+  library_calls: []
+  recorded: {cuda_runtime: 5.602, torch_native: 1.15413498878479, speedup_native: 0.206021954442126}
+- file: rank5.cu
+  kernel_name: shared_mem_optimized_kernel_base
+  library_calls: []
+  recorded: {cuda_runtime: 5.602, torch_native: 1.15413498878479, speedup_native: 0.206021954442126}

@@ -1,17 +1,21 @@
-name: 2_Standard_matrix_multiplication_
-level_id: 1
-task_id: 2
-files:
-  kernel: kernel.cu
-  reference: reference.py
+id: L1_T2_standard_matrix_multiplication
+family: gemm
+split: train
 source:
+  dataset: SakanaAI/AI-CUDA-Engineer-Archive
+  level: 1
+  task_id: 2
   kernel_name: warp_shared_reduction_matmul_base
-  cuda_runtime: 69.833
-  pytorch_runtime: 0.4252946972846985
-  speedup_native: 0.0060901679332793
-evaluation:
-  seed: 0
+  license: cc-by-4.0
+  recorded: {cuda_runtime: 69.833, torch_native: 0.4252946972846985, speedup_native: 0.0060901679332793}
+build: {type: torch_extension, entry: forward}
+inputs:
+  dtype: float32
+  extra_shapes:
+  - {M: 256, K: 512, N: 384}
+  - {M: 1000, K: 777, N: 513}
+verify:
   rtol: 0.001
   atol: 0.01
-  warmup_iters: 10
-  timed_iters: 50
+  seeds: [0, 1, 2]
+timing: {warmup: 10, iters: 50, stat: median}

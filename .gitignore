@@ -2,5 +2,17 @@
 env/
 __pycache__/
 *.pyc
-dataset/SakanaAI___*/
-dataset/*.lock
+
+# generated files
+.cache/
+build/
+*.so
+*.nsys-rep
+*.ncu-rep
+*.sqlite
+checkpoints/
+*.pt
+*.safetensors
+
+# secrets
+.env

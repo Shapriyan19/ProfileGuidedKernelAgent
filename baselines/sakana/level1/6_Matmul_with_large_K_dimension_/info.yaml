@@ -1,0 +1,25 @@
+dataset: SakanaAI/AI-CUDA-Engineer-Archive
+license: cc-by-4.0
+level: 1
+task_id: 6
+kernels:
+- file: rank1.cu
+  kernel_name: double_buffered_matmul_base
+  library_calls: []
+  recorded: {cuda_runtime: 5.107, torch_native: 0.3431410491466522, speedup_native: 0.0671903366255438}
+- file: rank2.cu
+  kernel_name: 6_matmul_multi_stream_base
+  library_calls: []
+  recorded: {cuda_runtime: 5.264, torch_native: 0.3431410491466522, speedup_native: 0.0651863695187409}
+- file: rank3.cu
+  kernel_name: fewer_sync_matmul_edit_1_base
+  library_calls: []
+  recorded: {cuda_runtime: 5.266, torch_native: 0.3431410491466522, speedup_native: 0.0651616120673475}
+- file: rank4.cu
+  kernel_name: atomic_operations_matmul_edit_1
+  library_calls: []
+  recorded: {cuda_runtime: 5.272, torch_native: 0.3431410491466522, speedup_native: 0.065087452417802}
+- file: rank5.cu
+  kernel_name: 6_matmul_modular_refactored_base
+  library_calls: []
+  recorded: {cuda_runtime: 5.296, torch_native: 0.3431410491466522, speedup_native: 0.0647924941742168}

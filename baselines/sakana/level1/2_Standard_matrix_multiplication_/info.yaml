@@ -1,0 +1,45 @@
+dataset: SakanaAI/AI-CUDA-Engineer-Archive
+license: cc-by-4.0
+level: 1
+task_id: 2
+kernels:
+- file: rank1.cu
+  kernel_name: tiled_regtile_base
+  library_calls: []
+  recorded: {cuda_runtime: 1.265, torch_native: 0.4252946972846985, speedup_native: 0.3362013417270344}
+- file: rank2.cu
+  kernel_name: optimized_sync_matrix_mult_edit_1
+  library_calls: []
+  recorded: {cuda_runtime: 1.921, torch_native: 0.4252946972846985, speedup_native: 0.221392346322071}
+- file: rank3.cu
+  kernel_name: divergence_free_matrix_mult_base
+  library_calls: []
+  recorded: {cuda_runtime: 1.934, torch_native: 0.4252946972846985, speedup_native: 0.2199041868069795}
+- file: rank4.cu
+  kernel_name: optimized_sync_matrix_mult_base
+  library_calls: []
+  recorded: {cuda_runtime: 1.94, torch_native: 0.4252946972846985, speedup_native: 0.2192240707653085}
+- file: rank5.cu
+  kernel_name: divergence_free_matrix_mult_edit_1
+  library_calls: []
+  recorded: {cuda_runtime: 1.966, torch_native: 0.4252946972846985, speedup_native: 0.2163248714571203}
+- file: library_rank1.cu
+  kernel_name: hybrid_matmul_base
+  library_calls: [cublasCreate, cublasHandle_t, cublasSetMathMode, cublasSgemm]
+  recorded: {cuda_runtime: 0.426, torch_native: 0.4252946972846985, speedup_native: 0.998344359823236}
+- file: library_rank2.cu
+  kernel_name: optimized_tiled_matmul_base
+  library_calls: [cublasCreate, cublasHandle_t, cublasSetMathMode, cublasSgemm]
+  recorded: {cuda_runtime: 0.426, torch_native: 0.4252946972846985, speedup_native: 0.998344359823236}
+- file: library_rank3.cu
+  kernel_name: hybrid_regtiled_base
+  library_calls: [cublasCreate, cublasHandle_t, cublasSetMathMode, cublasSgemm, cublas_handle]
+  recorded: {cuda_runtime: 0.426, torch_native: 0.4252946972846985, speedup_native: 0.998344359823236}
+- file: library_rank4.cu
+  kernel_name: double_buffered_matmul_base
+  library_calls: [cublasCreate, cublasHandle_t, cublasSetMathMode, cublasSgemm, cublas_handle]
+  recorded: {cuda_runtime: 0.426, torch_native: 0.4252946972846985, speedup_native: 0.998344359823236}
+- file: library_rank5.cu
+  kernel_name: strided_tiled_matmul_base
+  library_calls: [cublasCreate, cublasHandle_t, cublasSetMathMode, cublasSgemm]
+  recorded: {cuda_runtime: 0.427, torch_native: 0.4252946972846985, speedup_native: 0.9960063168259918}

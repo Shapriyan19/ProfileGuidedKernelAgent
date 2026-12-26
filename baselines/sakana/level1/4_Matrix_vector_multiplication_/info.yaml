@@ -1,0 +1,25 @@
+dataset: SakanaAI/AI-CUDA-Engineer-Archive
+license: cc-by-4.0
+level: 1
+task_id: 4
+kernels:
+- file: rank1.cu
+  kernel_name: modular_device_functions_matvec_base
+  library_calls: []
+  recorded: {cuda_runtime: 0.065, torch_native: 0.06101187691092491, speedup_native: 0.9386442601680756}
+- file: rank2.cu
+  kernel_name: modular_device_functions_matvec_edit_1
+  library_calls: []
+  recorded: {cuda_runtime: 0.065, torch_native: 0.06101187691092491, speedup_native: 0.9386442601680756}
+- file: rank3.cu
+  kernel_name: coalesced_warp_matvec_v2_edit_1
+  library_calls: []
+  recorded: {cuda_runtime: 0.066, torch_native: 0.06101187691092491, speedup_native: 0.9244223774382562}
+- file: rank4.cu
+  kernel_name: ldg_aligned_matvec_mul_base
+  library_calls: []
+  recorded: {cuda_runtime: 0.081, torch_native: 0.06101187691092491, speedup_native: 0.7532330482830236}
+- file: rank5.cu
+  kernel_name: hybrid_optimized_matvec_base
+  library_calls: []
+  recorded: {cuda_runtime: 0.081, torch_native: 0.06101187691092491, speedup_native: 0.7532330482830236}

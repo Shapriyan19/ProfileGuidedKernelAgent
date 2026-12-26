@@ -1,0 +1,45 @@
+dataset: SakanaAI/AI-CUDA-Engineer-Archive
+license: cc-by-4.0
+level: 1
+task_id: 8
+kernels:
+- file: rank1.cu
+  kernel_name: optimized_tiled_matmul_base
+  library_calls: []
+  recorded: {cuda_runtime: 18.061, torch_native: 6.215040683746338, speedup_native: 0.3441138743007772}
+- file: rank2.cu
+  kernel_name: matmul_improved_indexing_base
+  library_calls: []
+  recorded: {cuda_runtime: 18.067, torch_native: 6.215040683746338, speedup_native: 0.3439995950487816}
+- file: rank3.cu
+  kernel_name: matmul_warp_optimized_reduction_edit_1
+  library_calls: []
+  recorded: {cuda_runtime: 18.082, torch_native: 6.215040683746338, speedup_native: 0.3437142287217308}
+- file: rank4.cu
+  kernel_name: branchless_matmul_base
+  library_calls: []
+  recorded: {cuda_runtime: 18.454, torch_native: 6.215040683746338, speedup_native: 0.3367855578056973}
+- file: rank5.cu
+  kernel_name: reg_tile_matmul_base_base
+  library_calls: []
+  recorded: {cuda_runtime: 18.524, torch_native: 6.215040683746338, speedup_native: 0.3355128851083102}
+- file: library_rank1.cu
+  kernel_name: cublas_handle_reuse_optimized_edit_1
+  library_calls: [cublasCreate, cublasHandle_t, cublasSgemm, cublas_handle]
+  recorded: {cuda_runtime: 6.216, torch_native: 6.215040683746338, speedup_native: 0.999845669843362}
+- file: library_rank2.cu
+  kernel_name: cublas_memory_access_optimization_edit_1
+  library_calls: [cublasCreate, cublasDestroy, cublasHandle_t, cublasSgemm]
+  recorded: {cuda_runtime: 7.59, torch_native: 6.215040683746338, speedup_native: 0.8188459398875281}
+- file: library_rank3.cu
+  kernel_name: block_size_optimization_matmul_base_base
+  library_calls: [cublasCreate, cublasDestroy, cublasHandle_t, cublasSgemm]
+  recorded: {cuda_runtime: 7.613, torch_native: 6.215040683746338, speedup_native: 0.8163720850842424}
+- file: library_rank4.cu
+  kernel_name: cublas_shared_memory_warp_optimization_edit_1
+  library_calls: [cublasCreate, cublasDestroy, cublasHandle_t, cublasSgemm]
+  recorded: {cuda_runtime: 7.613, torch_native: 6.215040683746338, speedup_native: 0.8163720850842424}
+- file: library_rank5.cu
+  kernel_name: stream_pipelined_matmul_base_base
+  library_calls: [cublasCreate, cublasDestroy, cublasHandle_t, cublasSgemm]
+  recorded: {cuda_runtime: 7.618, torch_native: 6.215040683746338, speedup_native: 0.8158362672284507}

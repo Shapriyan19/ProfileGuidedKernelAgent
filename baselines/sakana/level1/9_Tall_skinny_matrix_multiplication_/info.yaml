@@ -1,0 +1,25 @@
+dataset: SakanaAI/AI-CUDA-Engineer-Archive
+license: cc-by-4.0
+level: 1
+task_id: 9
+kernels:
+- file: rank1.cu
+  kernel_name: unrolled_loop_matmul_base
+  library_calls: []
+  recorded: {cuda_runtime: 0.678, torch_native: 0.5320466756820679, speedup_native: 0.7847296101505425}
+- file: rank2.cu
+  kernel_name: constant_mem_matmul_base_base
+  library_calls: []
+  recorded: {cuda_runtime: 0.686, torch_native: 0.5320466756820679, speedup_native: 0.7755782444345012}
+- file: rank3.cu
+  kernel_name: unrolled_matmul_kernel_base
+  library_calls: []
+  recorded: {cuda_runtime: 0.687, torch_native: 0.5320466756820679, speedup_native: 0.7744493095808848}
+- file: rank4.cu
+  kernel_name: multi_tile_mapping_base
+  library_calls: []
+  recorded: {cuda_runtime: 0.71, torch_native: 0.5320466756820679, speedup_native: 0.749361515045166}
+- file: rank5.cu
+  kernel_name: balanced_workload_matmul_base_base
+  library_calls: []
+  recorded: {cuda_runtime: 0.71, torch_native: 0.5320466756820679, speedup_native: 0.749361515045166}

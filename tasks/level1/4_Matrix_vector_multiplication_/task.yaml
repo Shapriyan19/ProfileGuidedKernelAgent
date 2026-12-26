@@ -1,17 +1,21 @@
-name: 4_Matrix_vector_multiplication_
-level_id: 1
-task_id: 4
-files:
-  kernel: kernel.cu
-  reference: reference.py
+id: L1_T4_matrix_vector_multiplication
+family: other
+split: heldout_other
 source:
+  dataset: SakanaAI/AI-CUDA-Engineer-Archive
+  level: 1
+  task_id: 4
   kernel_name: aligned_load_matvec_base
-  cuda_runtime: 19.569
-  pytorch_runtime: 0.06101187691092491
-  speedup_native: 0.0031177820486956
-evaluation:
-  seed: 0
+  license: cc-by-4.0
+  recorded: {cuda_runtime: 19.569, torch_native: 0.06101187691092491, speedup_native: 0.0031177820486956}
+build: {type: torch_extension, entry: forward}
+inputs:
+  dtype: float32
+  extra_shapes:
+  - {M: 512, K: 4096}
+  - {M: 333, K: 10007}
+verify:
   rtol: 0.001
   atol: 0.01
-  warmup_iters: 10
-  timed_iters: 50
+  seeds: [0, 1, 2]
+timing: {warmup: 10, iters: 50, stat: median}

@@ -1,0 +1,25 @@
+dataset: SakanaAI/AI-CUDA-Engineer-Archive
+license: cc-by-4.0
+level: 1
+task_id: 3
+kernels:
+- file: rank1.cu
+  kernel_name: bmm_tiled_shared_memory_optimized_edit_1
+  library_calls: []
+  recorded: {cuda_runtime: 0.511, torch_native: 0.12852875888347626, speedup_native: 0.2515239899872333}
+- file: rank2.cu
+  kernel_name: bmm_optimized_sync_reduction_base
+  library_calls: []
+  recorded: {cuda_runtime: 0.513, torch_native: 0.12852875888347626, speedup_native: 0.2505433896364059}
+- file: rank3.cu
+  kernel_name: bmm_warp_divergence_reduction_base
+  library_calls: []
+  recorded: {cuda_runtime: 0.513, torch_native: 0.12852875888347626, speedup_native: 0.2505433896364059}
+- file: rank4.cu
+  kernel_name: optimized_bmm_kernel_base
+  library_calls: []
+  recorded: {cuda_runtime: 0.513, torch_native: 0.12852875888347626, speedup_native: 0.2505433896364059}
+- file: rank5.cu
+  kernel_name: optimized_bmm_kernel_base
+  library_calls: []
+  recorded: {cuda_runtime: 0.513, torch_native: 0.12852875888347626, speedup_native: 0.2505433896364059}

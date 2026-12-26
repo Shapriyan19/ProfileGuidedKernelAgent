@@ -1,17 +1,21 @@
-name: 1_Square_matrix_multiplication_
-level_id: 1
-task_id: 1
-files:
-  kernel: kernel.cu
-  reference: reference.py
+id: L1_T1_square_matrix_multiplication
+family: gemm
+split: train
 source:
+  dataset: SakanaAI/AI-CUDA-Engineer-Archive
+  level: 1
+  task_id: 1
   kernel_name: warp_reduction_optimized_base
-  cuda_runtime: 50.947
-  pytorch_runtime: 0.42108720541000366
-  speedup_native: 0.008265201197519
-evaluation:
-  seed: 0
+  license: cc-by-4.0
+  recorded: {cuda_runtime: 50.947, torch_native: 0.42108720541000366, speedup_native: 0.008265201197519}
+build: {type: torch_extension, entry: forward}
+inputs:
+  dtype: float32
+  extra_shapes:
+  - {N: 512}
+  - {N: 777}
+verify:
   rtol: 0.001
   atol: 0.01
-  warmup_iters: 10
-  timed_iters: 50
+  seeds: [0, 1, 2]
+timing: {warmup: 10, iters: 50, stat: median}

@@ -1,0 +1,25 @@
+dataset: SakanaAI/AI-CUDA-Engineer-Archive
+license: cc-by-4.0
+level: 1
+task_id: 5
+kernels:
+- file: rank1.cu
+  kernel_name: aligned_memory_access_ldg_base
+  library_calls: []
+  recorded: {cuda_runtime: 0.182, torch_native: 0.18189729750156403, speedup_native: 0.999435700558044}
+- file: rank2.cu
+  kernel_name: hybrid_vectorized_base
+  library_calls: []
+  recorded: {cuda_runtime: 0.182, torch_native: 0.18189729750156403, speedup_native: 0.999435700558044}
+- file: rank3.cu
+  kernel_name: unrolled_vectorized_multiply_base
+  library_calls: []
+  recorded: {cuda_runtime: 0.182, torch_native: 0.18189729750156403, speedup_native: 0.999435700558044}
+- file: rank4.cu
+  kernel_name: modular_device_functions_base
+  library_calls: []
+  recorded: {cuda_runtime: 0.182, torch_native: 0.18189729750156403, speedup_native: 0.999435700558044}
+- file: rank5.cu
+  kernel_name: even_workload_vectorized_base
+  library_calls: []
+  recorded: {cuda_runtime: 0.182, torch_native: 0.18189729750156403, speedup_native: 0.999435700558044}
