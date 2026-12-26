@@ -1,17 +1,21 @@
-name: 9_Tall_skinny_matrix_multiplication_
-level_id: 1
-task_id: 9
-files:
-  kernel: kernel.cu
-  reference: reference.py
+id: L1_T9_tall_skinny_matrix_multiplication
+family: gemm
+split: train
 source:
+  dataset: SakanaAI/AI-CUDA-Engineer-Archive
+  level: 1
+  task_id: 9
   kernel_name: strided_loop_tall_skinny_edit_1
-  cuda_runtime: 17.048
-  pytorch_runtime: 0.5320466756820679
-  speedup_native: 0.0312087444675075
-evaluation:
-  seed: 0
+  license: cc-by-4.0
+  recorded: {cuda_runtime: 17.048, torch_native: 0.5320466756820679, speedup_native: 0.0312087444675075}
+build: {type: torch_extension, entry: forward}
+inputs:
+  dtype: float32
+  extra_shapes:
+  - {M: 2048, N: 32}
+  - {M: 3001, N: 13}
+verify:
   rtol: 0.001
   atol: 0.01
-  warmup_iters: 10
-  timed_iters: 50
+  seeds: [0, 1, 2]
+timing: {warmup: 10, iters: 50, stat: median}

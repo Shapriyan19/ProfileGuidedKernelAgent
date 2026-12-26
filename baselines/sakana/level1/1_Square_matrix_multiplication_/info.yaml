@@ -1,0 +1,25 @@
+dataset: SakanaAI/AI-CUDA-Engineer-Archive
+license: cc-by-4.0
+level: 1
+task_id: 1
+kernels:
+- file: rank1.cu
+  kernel_name: regtile_2x2_optimized_sync_edit_1
+  library_calls: []
+  recorded: {cuda_runtime: 1.007, torch_native: 0.42108720541000366, speedup_native: 0.4181600848162897}
+- file: rank2.cu
+  kernel_name: regtile_tiled_matmul_base
+  library_calls: []
+  recorded: {cuda_runtime: 1.031, torch_native: 0.42108720541000366, speedup_native: 0.4084259994277436}
+- file: rank3.cu
+  kernel_name: balanced_workload_tiled_matmul_base
+  library_calls: []
+  recorded: {cuda_runtime: 1.031, torch_native: 0.42108720541000366, speedup_native: 0.4084259994277436}
+- file: rank4.cu
+  kernel_name: balanced_workload_tiled_matmul_edit_1
+  library_calls: []
+  recorded: {cuda_runtime: 1.031, torch_native: 0.42108720541000366, speedup_native: 0.4084259994277436}
+- file: rank5.cu
+  kernel_name: optimized_thread_block_mapping_base
+  library_calls: []
+  recorded: {cuda_runtime: 1.031, torch_native: 0.42108720541000366, speedup_native: 0.4084259994277436}

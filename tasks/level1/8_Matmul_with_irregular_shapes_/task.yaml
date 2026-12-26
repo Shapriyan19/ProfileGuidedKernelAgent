@@ -1,17 +1,21 @@
-name: 8_Matmul_with_irregular_shapes_
-level_id: 1
-task_id: 8
-files:
-  kernel: kernel.cu
-  reference: reference.py
+id: L1_T8_matmul_with_irregular_shapes
+family: gemm
+split: heldout_gemm
 source:
+  dataset: SakanaAI/AI-CUDA-Engineer-Archive
+  level: 1
+  task_id: 8
   kernel_name: 8_matmul_warp_reduce_base
-  cuda_runtime: 2182.475
-  pytorch_runtime: 6.215040683746338
-  speedup_native: 0.0028477030361155
-evaluation:
-  seed: 0
+  license: cc-by-4.0
+  recorded: {cuda_runtime: 2182.475, torch_native: 6.215040683746338, speedup_native: 0.0028477030361155}
+build: {type: torch_extension, entry: forward}
+inputs:
+  dtype: float32
+  extra_shapes:
+  - {M: 512, K: 256, N: 384}
+  - {M: 1000, K: 777, N: 513}
+verify:
   rtol: 0.001
   atol: 0.01
-  warmup_iters: 10
-  timed_iters: 50
+  seeds: [0, 1, 2]
+timing: {warmup: 10, iters: 50, stat: median}

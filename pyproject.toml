@@ -6,7 +6,24 @@ dependencies = [
     "datasets",
     "pandas",
     "pyyaml",
+    "torch",
 ]
 
 [tool.uv]
 package = false
+
+[dependency-groups]
+dev = ["pytest"]
+
+# CUDA 13.0 build: matches driver 580 and the local CUDA 13 toolkit.
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
